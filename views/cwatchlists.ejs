@@ -1,0 +1,55 @@
+<%-include ("partials/header.ejs") %>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h4 class="mb-4 text-center">Log The Series You Want to Watch</h4>
+
+          <form action="<%= lists ? '/watchlists/' + lists.id + '?_method=PUT' : '/watchlists' %>"
+      method="POST">
+            <!-- Movie Title -->
+            <div class="mb-3">
+              <label for="title" class="form-label">Series Title</label>
+              <input
+                type="text"
+                class="form-control"
+                id="title"
+                name="title"
+                placeholder="What do you plan on watching?"
+                 value="<%= lists ? lists.title : '' %>"
+                required
+              >
+            </div>
+            <!-- Submit -->
+            <div class="d-grid">
+              <input
+                type="submit"
+                class="btn btn-dark"
+                value= <%= lists ? "Update Series" : "Save Series" %>
+              >
+            </div>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<%-include ("partials/footer.ejs") %>

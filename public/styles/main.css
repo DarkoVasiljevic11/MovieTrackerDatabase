@@ -1,0 +1,67 @@
+footer {
+  flex: 0 0 auto;
+  color: white;
+  text-align: center;
+}
+body{
+    background:#020617;
+    color:white;
+}
+
+/* Navbar */
+.navbar{
+    background: rgba(0,0,0,.7);
+    backdrop-filter: blur(10px);
+}
+
+/* Hero */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.9)),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba");
+    background-size:cover;
+    background-position:center;
+    text-align:center;
+}
+
+/* Buttons */
+.btn-premium{
+    border-radius:40px;
+    padding:12px 24px;
+    margin:6px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn-premium:hover{
+    transform:scale(1.05);
+}
+
+/* Feature cards */
+.glass-card{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:25px;
+    transition:.3s;
+}
+
+.glass-card:hover{
+    transform:translateY(-8px);
+}
+
+/* Responsive text scaling */
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.2rem;
+}
+
+.hero p{
+    font-size:1rem;
+}
+
+}

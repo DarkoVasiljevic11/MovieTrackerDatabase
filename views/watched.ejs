@@ -1,0 +1,99 @@
+<%-include ("partials/header.ejs") %>
+<div class="container mt-4">
+  <div class="row">
+
+    <% movies.forEach(watched => { %>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+
+          <!-- Poster -->
+          <img src="<%= watched.poster %>"
+               class="card-img-top"
+               alt="<%= watched.title %> poster"
+               onerror="this.src='/images/no-poster.png'">
+
+          <div class="card-body d-flex flex-column">
+
+            <!-- Title -->
+            <h5 class="card-title">
+              <%= watched.title %>
+            </h5>
+
+            <!-- Rating -->
+            <p class="mb-1">
+              <strong>Rating:</strong> <%= watched.rating %>
+            </p>
+
+            <!-- Comment -->
+            <p class="card-text">
+              <%= watched.content %>
+            </p>
+
+            <!-- Buttons -->
+            <div class="mt-auto d-flex justify-content-between">
+
+              <a href="/watched/<%= watched.id %>/edit"
+                 class="btn btn-warning btn-sm">
+                Edit
+              </a>
+
+              <form action="/watched/<%= watched.id %>?_method=DELETE"
+                    method="POST">
+                <button class="btn btn-danger btn-sm"
+                        onclick="return confirm('Delete this movie?')">
+                  Delete
+                </button>
+              </form>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    <% }) %>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<%-include ("partials/footer.ejs") %>

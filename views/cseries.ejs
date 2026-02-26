@@ -1,0 +1,91 @@
+<%-include ("partials/header.ejs") %>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h4 class="mb-4 text-center">Tell us about your favorite series!</h4>
+
+          <form action="<%= series ? '/watcheds/' + series.id + '?_method=PUT' : '/watcheds' %>"
+      method="POST">
+            <!-- Movie Title -->
+            <div class="mb-3">
+              <label for="title" class="form-label">Series Title</label>
+              <input
+                type="text"
+                class="form-control"
+                id="title"
+                name="title"
+                placeholder="The series you're gonna tell us more about?"
+                 value="<%= series ? series.title : '' %>"
+                required
+              >
+            </div>
+
+            <!-- Post Text -->
+            <div class="mb-3">
+              <label for="content" class="form-label">Post Content</label>
+              <textarea minlength="1" maxlength="550"
+                class="form-control"
+                id="content"
+                name="content"
+                rows="5"
+                placeholder="Tell us more about it..."
+                required
+              ><%= series ? series.content : '' %>
+            
+            </textarea>
+            </div>
+             <div class="mb-3">
+              <label for="content" class="form-label">Rate it from 1 to 100</label>
+              <input min="1" max="100"
+                type="number"
+                class="form-control"
+                id="rating"
+                name="rating"
+                placeholder="Give us the rating!"
+                value="<%= series ? series.rating : '' %>"
+                required
+              >
+            </div>
+
+            <!-- Submit -->
+            <div class="d-grid">
+              <input
+                type="submit"
+                class="btn btn-dark"
+                value= <%= series ? "Update Series" : "Save Series" %>
+              >
+            </div>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<%-include ("partials/footer.ejs") %>

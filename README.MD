@@ -1,0 +1,1 @@
+This is a fullstack app i made as an exercies for the course im currently working on. It's a simple CRUD. The subject is on movies, one may log his watched ones and make a watchlists, same works for series, the OMDB API is used to fetch movie and series covers, Postgres is used for the Database server.

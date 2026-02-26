@@ -1,0 +1,87 @@
+<%-include ("partials/header.ejs") %>
+<div class="container mt-4">
+  <div class="row">
+
+    <% lists.forEach(watchlists => { %>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+
+          <!-- Poster -->
+          <img src="<%= watchlists.poster %>"
+               class="card-img-top"
+               alt="<%= watchlists.title %> poster"
+               onerror="this.src='/images/no-poster.png'">
+
+          <div class="card-body d-flex flex-column">
+
+            <!-- Title -->
+            <h5 class="card-title">
+              <%= watchlists.title %>
+            </h5>
+            <!-- Buttons -->
+            <div class="mt-auto d-flex justify-content-between">
+
+              <a href="/watchlists/<%= watchlists.id %>/edit"
+                 class="btn btn-warning btn-sm">
+                Edit
+              </a>
+
+              <form action="/watchlists/<%= watchlists.id %>?_method=DELETE"
+                    method="POST">
+                <button class="btn btn-danger btn-sm"
+                        onclick="return confirm('Delete this movie?')">
+                  Delete
+                </button>
+              </form>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    <% }) %>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<%-include ("partials/footer.ejs") %>
